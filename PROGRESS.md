@@ -9,3 +9,8 @@ CLI, POST /kv and concurrent map tests in progress.
 ## Phase 1
 Concurrent map and CLI/HTTP implemented. Data is volatile. Next add WAL.
 Vet and race suite passed. Files touched include PROGRESS.md cmd/titan/main.go internal/api/http.go internal/api/http_test.go internal/kv/store.go internal/kv/store_test.go
+Phase 2 underway. Next verify WAL recovery and failure paths.
+
+## Phase 2
+WAL implemented, killed process and corrupt record tested. Next add tables.
+Vet and race suite passed. Files touched include ARCHITECTURE.md PROGRESS.md cmd/titan/main.go internal/kv/crash_test.go internal/kv/disk.go internal/kv/store.go internal/record/frame.go

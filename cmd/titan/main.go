@@ -16,10 +16,15 @@ import (
 
 func main() {
 	addr := flag.String("addr", "127.0.0.1:7801", "listen or target host:port")
+	dir := flag.String("dir", "data", "database directory")
 	flag.Parse()
 	if flag.Arg(0) == "serve" {
 		m := http.NewServeMux()
-		api.Mount(m, kv.New())
+		store, err := kv.Open(*dir)
+		if err != nil {
+			log.Fatal(err)
+		}
+		api.Mount(m, store)
 		server := http.Server{Addr: *addr, Handler: m, ReadTimeout: 5 * time.Second, WriteTimeout: 8 * time.Second, IdleTimeout: 30 * time.Second}
 		log.Fatal(server.ListenAndServe())
 	}

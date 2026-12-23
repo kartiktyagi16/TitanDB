@@ -1,14 +1,20 @@
 package kv
 
-import "sync"
+import (
+	"os"
+	"sync"
+)
 
 type item struct {
 	V       string
 	Deleted bool
 }
 type Store struct {
-	mu  sync.RWMutex
-	mem map[string]item
+	wal    *os.File
+	dir    string
+	failed error
+	mu     sync.RWMutex
+	mem    map[string]item
 }
 
 func New() *Store { return &Store{mem: make(map[string]item)} }
@@ -24,14 +30,21 @@ func (s *Store) Do(c Command) (Result, error) {
 		s.mu.RLock()
 		defer s.mu.RUnlock()
 	}
+	if s.failed != nil {
+		return Result{}, s.failed
+	}
 	v, ok := s.mem[c.Key]
 	r := Result{Found: ok && !v.Deleted}
 	switch c.Op {
 	case "SET":
-		s.mem[c.Key] = item{V: c.Value}
+		if e := s.put(c.Key, item{V: c.Value}); e != nil {
+			return Result{}, e
+		}
 		r.Found = true
 	case "DELETE":
-		s.mem[c.Key] = item{Deleted: true}
+		if e := s.put(c.Key, item{Deleted: true}); e != nil {
+			return Result{}, e
+		}
 	case "GET":
 		r.Value = v.V
 	}
