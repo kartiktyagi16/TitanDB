@@ -1,0 +1,9 @@
+goos: linux
+goarch: amd64
+pkg: titandb/internal/kv
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkMemory-4   	 1000000	       171.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDisk/GET-4 	   20836	      9249 ns/op	    4923 B/op	       9 allocs/op
+BenchmarkDisk/SET-4 	   80748	      2120 ns/op	     582 B/op	       2 allocs/op
+PASS
+ok  	titandb/internal/kv	0.757s

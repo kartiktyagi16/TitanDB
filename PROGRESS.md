@@ -19,3 +19,8 @@ Phase 3 in progress. Testing flush, compaction and reopens.
 ## Phase 3
 Tables and merge tested. Full compaction holds the dataset in RAM. Next implement peer networking.
 Vet and race suite passed. Files touched include ARCHITECTURE.md PROGRESS.md internal/kv/disk.go internal/kv/store.go internal/kv/table.go internal/kv/table_test.go
+Phase 4 underway. Static membership and HTTP peer transport.
+
+## Phase 4
+Real HTTP peer round trip with delay and isolation passed. CLI cluster wiring follows consensus. Next implement durable Raft.
+Vet and race suite passed. Files touched include ARCHITECTURE.md PROGRESS.md docs/storage.txt internal/raft/transport.go internal/raft/transport_test.go

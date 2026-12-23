@@ -6,3 +6,6 @@ TDB1 frames contain magic, big-endian uint32 payload length, IEEE CRC32 of the f
 
 ## Tables
 A 1 MiB encoded-write threshold flushes the map to a sorted immutable file with a mandatory end frame. Startup rebuilds a Bloom filter and one offset per 32 keys. Newer files win. Every fifth flush merges all generations in memory and retains tombstones so a crash during cleanup cannot resurrect data. The new file is synced and renamed before WAL reset. Full merges pause requests and require memory proportional to the dataset.
+
+## Transport
+Nodes use the same ordered list of three or five host:port addresses and zero-based IDs. HTTP requests carry membership, term and log coordinates. Empty AppendEntries serves as a heartbeat. This protocol assumes trusted peers.
