@@ -39,3 +39,8 @@ Phase 7 underway. Compare cache and batch behavior with 4f2c6c3.
 ## Phase 7
 Configurable direct-mapped cache, skipped SET lookup and sync grouping. Measured against 4f2c6c3. Next add dashboard.
 Vet and race suite passed. Files touched include PROGRESS.md cmd/measure/main.go cmd/titan/main.go docs/alloc.txt docs/bench.json docs/cpu.txt internal/kv/disk.go internal/kv/optimize.go internal/kv/optimize_test.go internal/kv/store.go internal/kv/table.go scripts/measure.sh
+Phase 8 underway. Building dashboard with live node telemetry and measured benchmark file.
+
+## Phase 8
+Typed UI built and Chromium passed live write, isolation, failover, read, rejoin and chart smoke checks. Both Go commands cross-compiled for darwin/arm64. Next container and CI.
+Vet and race suite passed. Files touched include Makefile PROGRESS.md README.md cmd/console/main.go internal/api/http.go internal/api/metrics.go scripts/ui_test.py web/app.css web/app.tsx web/index.html web/package-lock.json web/package.json web/tsconfig.json

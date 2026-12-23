@@ -5,10 +5,13 @@ import (
 	"errors"
 	"io"
 	"net/http"
+	"time"
 	"titandb/internal/kv"
 )
 
 func Mount(m *http.ServeMux, s kv.Engine) {
+	stats := new(metrics)
+	m.HandleFunc("GET /metrics", stats.serve)
 	m.HandleFunc("POST /kv", func(w http.ResponseWriter, r *http.Request) {
 		var c kv.Command
 		d := json.NewDecoder(http.MaxBytesReader(w, r.Body, 450000))
@@ -17,6 +20,7 @@ func Mount(m *http.ServeMux, s kv.Engine) {
 			http.Error(w, "invalid command", 400)
 			return
 		}
+		start := time.Now()
 		out, err := s.Do(c)
 		if err != nil {
 			if errors.Is(err, kv.Invalid) {
@@ -26,6 +30,7 @@ func Mount(m *http.ServeMux, s kv.Engine) {
 			}
 			return
 		}
+		stats.observe(c, start)
 		w.Header().Set("Content-Type", "application/json")
 		json.NewEncoder(w).Encode(out)
 	})
