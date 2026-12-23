@@ -24,3 +24,8 @@ Phase 4 underway. Static membership and HTTP peer transport.
 ## Phase 4
 Real HTTP peer round trip with delay and isolation passed. CLI cluster wiring follows consensus. Next implement durable Raft.
 Vet and race suite passed. Files touched include ARCHITECTURE.md PROGRESS.md docs/storage.txt internal/raft/transport.go internal/raft/transport_test.go
+Phase 5 underway. Implementing Raft journal, elections and append handling.
+
+## Phase 5
+Persistent elections, log conflict repair, split votes, delayed traffic, isolation and five-voter failover tested. Next wire client operations and restart tests.
+Vet and race suite passed. Files touched include ARCHITECTURE.md PROGRESS.md internal/raft/cluster_test.go internal/raft/journal.go internal/raft/node.go internal/raft/node_test.go

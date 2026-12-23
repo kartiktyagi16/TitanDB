@@ -9,3 +9,6 @@ A 1 MiB encoded-write threshold flushes the map to a sorted immutable file with 
 
 ## Transport
 Nodes use the same ordered list of three or five host:port addresses and zero-based IDs. HTTP requests carry membership, term and log coordinates. Empty AppendEntries serves as a heartbeat. This protocol assumes trusted peers.
+
+## Consensus
+Persistent deltas in raft.log record node identity, term, vote, commit watermark and any suffix replacement. Send acknowledgments after sync. A leader advances commit by majority only for its term. A follower bounds commit by the prefix checked in that RPC. One worker per peer serializes appends. Elections use a randomized 480–899 ms timeout, checked every 80 ms. The network model excludes malicious senders.
