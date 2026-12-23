@@ -10,11 +10,13 @@ type item struct {
 	Deleted bool
 }
 type Store struct {
-	wal    *os.File
-	dir    string
-	failed error
-	mu     sync.RWMutex
-	mem    map[string]item
+	tables  []*table
+	written int
+	wal     *os.File
+	dir     string
+	failed  error
+	mu      sync.RWMutex
+	mem     map[string]item
 }
 
 func New() *Store { return &Store{mem: make(map[string]item)} }
@@ -33,7 +35,10 @@ func (s *Store) Do(c Command) (Result, error) {
 	if s.failed != nil {
 		return Result{}, s.failed
 	}
-	v, ok := s.mem[c.Key]
+	v, ok, err := s.lookup(c.Key)
+	if err != nil {
+		return Result{}, err
+	}
 	r := Result{Found: ok && !v.Deleted}
 	switch c.Op {
 	case "SET":

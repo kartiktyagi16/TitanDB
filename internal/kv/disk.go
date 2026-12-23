@@ -38,11 +38,16 @@ func Open(dir string) (*Store, error) {
 	s := New()
 	s.wal = f
 	s.dir = dir
+	if e = s.tablesOpen(); e != nil {
+		f.Close()
+		return nil, e
+	}
 	if e = record.DirSync(dir); e == nil {
 		e = record.Replay(f, func(b []byte) error {
 			k, v, e := decode(b)
 			if e == nil {
 				s.mem[k] = v
+				s.written += len(k) + len(v.V) + 19
 			}
 			return e
 		})
@@ -73,5 +78,10 @@ func (s *Store) put(k string, v item) error {
 		}
 	}
 	s.mem[k] = v
+	s.written += len(k) + len(v.V) + 19
+	if s.wal != nil && s.written >= 1<<20 {
+		s.failed = s.flush()
+		return s.failed
+	}
 	return nil
 }

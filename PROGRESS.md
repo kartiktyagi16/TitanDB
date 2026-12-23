@@ -14,3 +14,8 @@ Phase 2 underway. Next verify WAL recovery and failure paths.
 ## Phase 2
 WAL implemented, killed process and corrupt record tested. Next add tables.
 Vet and race suite passed. Files touched include ARCHITECTURE.md PROGRESS.md cmd/titan/main.go internal/kv/crash_test.go internal/kv/disk.go internal/kv/store.go internal/record/frame.go
+Phase 3 in progress. Testing flush, compaction and reopens.
+
+## Phase 3
+Tables and merge tested. Full compaction holds the dataset in RAM. Next implement peer networking.
+Vet and race suite passed. Files touched include ARCHITECTURE.md PROGRESS.md internal/kv/disk.go internal/kv/store.go internal/kv/table.go internal/kv/table_test.go
