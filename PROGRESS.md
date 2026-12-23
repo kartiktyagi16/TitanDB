@@ -29,3 +29,8 @@ Phase 5 underway. Implementing Raft journal, elections and append handling.
 ## Phase 5
 Persistent elections, log conflict repair, split votes, delayed traffic, isolation and five-voter failover tested. Next wire client operations and restart tests.
 Vet and race suite passed. Files touched include ARCHITECTURE.md PROGRESS.md internal/raft/cluster_test.go internal/raft/journal.go internal/raft/node.go internal/raft/node_test.go
+Phase 6 in progress. Wiring log-ordered reads and independent node processes.
+
+## Phase 6
+Quorum operations and restart replay implemented. Three- and five-process kill and restart tests passed. Snapshots deferred. Next measure and optimize.
+Vet and race suite passed. Files touched include ARCHITECTURE.md PROGRESS.md cmd/titan/main.go internal/raft/cluster_test.go internal/raft/service.go scripts/cluster.py

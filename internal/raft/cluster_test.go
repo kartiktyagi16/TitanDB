@@ -94,3 +94,43 @@ func TestMajority(t *testing.T) {
 	}
 	t.Fatal("old leader did not catch up")
 }
+func TestQuorumReads(t *testing.T) {
+	g := startGroup(t, 3)
+	a := g.leader(t)
+	if _, e := a.Do(kv.Command{Op: "SET", Key: "x", Value: "before"}); e != nil {
+		t.Fatal(e)
+	}
+	for _, n := range g {
+		if n != a {
+			n.net.isolated.Store(true)
+		}
+	}
+	if _, e := a.Do(kv.Command{Op: "SET", Key: "x", Value: "lost"}); e != ErrTimeout {
+		t.Fatal(e)
+	}
+	if _, e := a.Do(kv.Command{Op: "GET", Key: "x"}); e != ErrTimeout {
+		t.Fatal(e)
+	}
+	a.net.isolated.Store(true)
+	for _, n := range g {
+		if n != a {
+			n.net.isolated.Store(false)
+		}
+	}
+	b := g.leader(t)
+	r, e := b.Do(kv.Command{Op: "GET", Key: "x"})
+	if e != nil || r.Value != "before" {
+		t.Fatal(r, e)
+	}
+	a.net.isolated.Store(false)
+	for range 100 {
+		if a.Status().Applied == b.Status().Applied && a.Status().Role == "follower" {
+			r, _ = a.db.Do(kv.Command{Op: "GET", Key: "x"})
+			if r.Value == "before" {
+				return
+			}
+		}
+		time.Sleep(35 * time.Millisecond)
+	}
+	t.Fatal("divergent suffix")
+}

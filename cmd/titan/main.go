@@ -8,23 +8,58 @@ import (
 	"io"
 	"log"
 	"net/http"
+	"os"
+	"path/filepath"
 	"strings"
 	"time"
 	"titandb/internal/api"
 	"titandb/internal/kv"
+	"titandb/internal/raft"
 )
 
 func main() {
 	addr := flag.String("addr", "127.0.0.1:7801", "listen or target host:port")
 	dir := flag.String("dir", "data", "database directory")
+	id := flag.Int("id", 0, "zero-based member id")
+	peers := flag.String("peers", "", "ordered, comma-separated addresses")
+	demo := flag.Bool("demo", false, "enable local isolation endpoint")
 	flag.Parse()
 	if flag.Arg(0) == "serve" {
 		m := http.NewServeMux()
-		store, err := kv.Open(*dir)
+		if *peers == "" {
+			if _, e := os.Stat(filepath.Join(*dir, "raft.log")); !os.IsNotExist(e) {
+				log.Fatal("use cluster flags for a cluster directory")
+			}
+		}
+		if *peers != "" {
+			*dir = filepath.Clean(*dir)
+			if _, e := os.Stat(filepath.Join(*dir, "store.wal")); !os.IsNotExist(e) {
+				log.Fatal("use a fresh cluster directory")
+			}
+		}
+		path := *dir
+		if *peers != "" {
+			path = filepath.Join(*dir, "state")
+		}
+		store, err := kv.Open(path)
 		if err != nil {
 			log.Fatal(err)
 		}
-		api.Mount(m, store)
+		var engine kv.Engine = store
+		if *peers != "" {
+			network, err := raft.NewNetwork(*id, *peers)
+			if err != nil {
+				log.Fatal(err)
+			}
+			node, err := raft.Open(network, *dir, store)
+			if err != nil {
+				log.Fatal(err)
+			}
+			node.Mount(m, *demo)
+			node.Start()
+			engine = node
+		}
+		api.Mount(m, engine)
 		server := http.Server{Addr: *addr, Handler: m, ReadTimeout: 5 * time.Second, WriteTimeout: 8 * time.Second, IdleTimeout: 30 * time.Second}
 		log.Fatal(server.ListenAndServe())
 	}

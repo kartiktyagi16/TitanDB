@@ -12,3 +12,6 @@ Nodes use the same ordered list of three or five host:port addresses and zero-ba
 
 ## Consensus
 Persistent deltas in raft.log record node identity, term, vote, commit watermark and any suffix replacement. Send acknowledgments after sync. A leader advances commit by majority only for its term. A follower bounds commit by the prefix checked in that RPC. One worker per peer serializes appends. Elections use a randomized 480–899 ms timeout, checked every 80 ms. The network model excludes malicious senders.
+
+## Client ordering
+Only the leader accepts operations. Every GET and EXISTS is itself a log entry, applied in order after quorum confirmation in its term. This supplies a linearization point without clocks or leases. A stale leader cannot commit a new read alone. A 503 may mean the operation committed without a reply. Clients have no exactly-once guarantee. The durable Raft commit watermark drives replay of the complete committed prefix on startup before serving. Reapplying all absolute sets and deletes to the private state directory reconstructs final state. This assumes intact logs and exclusive access. Never mix standalone and cluster directories. Snapshots are deferred. Log storage, startup work and in-memory log grow with total operations.
