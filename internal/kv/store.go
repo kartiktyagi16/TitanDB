@@ -10,6 +10,7 @@ type item struct {
 	Deleted bool
 }
 type Store struct {
+	cache   []slot
 	tables  []*table
 	written int
 	wal     *os.File
@@ -35,17 +36,16 @@ func (s *Store) Do(c Command) (Result, error) {
 	if s.failed != nil {
 		return Result{}, s.failed
 	}
+	if c.Op == "SET" {
+		err := s.put(c.Key, item{V: c.Value})
+		return Result{Found: err == nil}, err
+	}
 	v, ok, err := s.lookup(c.Key)
 	if err != nil {
 		return Result{}, err
 	}
 	r := Result{Found: ok && !v.Deleted}
 	switch c.Op {
-	case "SET":
-		if e := s.put(c.Key, item{V: c.Value}); e != nil {
-			return Result{}, e
-		}
-		r.Found = true
 	case "DELETE":
 		if e := s.put(c.Key, item{Deleted: true}); e != nil {
 			return Result{}, e

@@ -112,7 +112,7 @@ func (s *Store) tablesOpen() error {
 	}
 	return nil
 }
-func (s *Store) lookup(k string) (item, bool, error) {
+func (s *Store) diskLookup(k string) (item, bool, error) {
 	if v, ok := s.mem[k]; ok {
 		return v, true, nil
 	}

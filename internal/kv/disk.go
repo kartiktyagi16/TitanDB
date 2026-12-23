@@ -68,6 +68,9 @@ func (s *Store) Close() error {
 	return nil
 }
 func (s *Store) put(k string, v item) error {
+	if p := s.slot(k); p != nil {
+		p.key = ""
+	}
 	if s.wal != nil {
 		_, s.failed = s.wal.Write(encode(k, v))
 		if s.failed == nil {

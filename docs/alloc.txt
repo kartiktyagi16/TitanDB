@@ -1,0 +1,16 @@
+File: measure
+Build ID: 1d466634186c2076a2274f4d85c6cdd0129622db
+Type: alloc_space
+Time: 2026-12-23 09:42:08 UTC
+Showing nodes accounting for 369.90MB, 98.89% of 374.06MB total
+Dropped 25 nodes (cum <= 1.87MB)
+Showing top 8 nodes out of 21
+      flat  flat%   sum%        cum   cum%
+  107.62MB 28.77% 28.77%   107.62MB 28.77%  titandb/internal/record.Read
+   83.08MB 22.21% 50.98%    83.08MB 22.21%  titandb/internal/kv.decode (inline)
+   65.57MB 17.53% 68.51%    65.57MB 17.53%  titandb/internal/record.Frame
+   62.57MB 16.73% 85.24%   128.14MB 34.26%  titandb/internal/kv.encode
+   33.48MB  8.95% 94.19%    33.48MB  8.95%  bytes.growSlice
+   13.55MB  3.62% 97.81%    13.55MB  3.62%  bufio.NewReaderSize (inline)
+    4.04MB  1.08% 98.89%   371.90MB 99.42%  main.run
+         0     0% 98.89%    13.55MB  3.62%  bufio.NewReader (inline)

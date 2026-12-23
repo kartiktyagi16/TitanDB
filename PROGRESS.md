@@ -34,3 +34,8 @@ Phase 6 in progress. Wiring log-ordered reads and independent node processes.
 ## Phase 6
 Quorum operations and restart replay implemented. Three- and five-process kill and restart tests passed. Snapshots deferred. Next measure and optimize.
 Vet and race suite passed. Files touched include ARCHITECTURE.md PROGRESS.md cmd/titan/main.go internal/raft/cluster_test.go internal/raft/service.go scripts/cluster.py
+Phase 7 underway. Compare cache and batch behavior with 4f2c6c3.
+
+## Phase 7
+Configurable direct-mapped cache, skipped SET lookup and sync grouping. Measured against 4f2c6c3. Next add dashboard.
+Vet and race suite passed. Files touched include PROGRESS.md cmd/measure/main.go cmd/titan/main.go docs/alloc.txt docs/bench.json docs/cpu.txt internal/kv/disk.go internal/kv/optimize.go internal/kv/optimize_test.go internal/kv/store.go internal/kv/table.go scripts/measure.sh

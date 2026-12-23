@@ -23,6 +23,7 @@ func main() {
 	id := flag.Int("id", 0, "zero-based member id")
 	peers := flag.String("peers", "", "ordered, comma-separated addresses")
 	demo := flag.Bool("demo", false, "enable local isolation endpoint")
+	cache := flag.Int("cache", 256, "disk cache slots, 0 to disable")
 	flag.Parse()
 	if flag.Arg(0) == "serve" {
 		m := http.NewServeMux()
@@ -45,6 +46,10 @@ func main() {
 		if err != nil {
 			log.Fatal(err)
 		}
+		if *cache < 0 || *cache > 4096 {
+			log.Fatal("cache must be 0..4096")
+		}
+		store.Cache(*cache)
 		var engine kv.Engine = store
 		if *peers != "" {
 			network, err := raft.NewNetwork(*id, *peers)

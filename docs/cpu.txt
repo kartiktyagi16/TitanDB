@@ -1,0 +1,16 @@
+File: measure
+Build ID: 1d466634186c2076a2274f4d85c6cdd0129622db
+Type: cpu
+Time: 2026-12-23 09:42:07 UTC
+Duration: 1.07s, Total samples = 1260ms (118.05%)
+Showing nodes accounting for 650ms, 51.59% of 1260ms total
+Showing top 8 nodes out of 253
+      flat  flat%   sum%        cum   cum%
+     170ms 13.49% 13.49%      170ms 13.49%  internal/runtime/syscall/linux.Syscall6
+     130ms 10.32% 23.81%      130ms 10.32%  runtime.madvise
+     120ms  9.52% 33.33%      120ms  9.52%  runtime.memmove
+     100ms  7.94% 41.27%      100ms  7.94%  runtime.futex
+      50ms  3.97% 45.24%       50ms  3.97%  runtime.procyieldAsm
+      30ms  2.38% 47.62%       50ms  3.97%  runtime.stopTheWorldWithSema
+      30ms  2.38% 50.00%       30ms  2.38%  runtime.typePointers.next
+      20ms  1.59% 51.59%       20ms  1.59%  hash/crc32.ieeeCLMUL
