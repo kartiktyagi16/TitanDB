@@ -49,3 +49,9 @@ Phase 9 in progress. No Docker socket. Validate config, native integration and r
 
 ## Phase 9
 Dockerfile, compose.yaml, .dockerignore, GitHub Actions, JSON node logging, demo launcher, live probe and docs/LIMITS.md. Fixed propagation of non-EOF read failures in internal/record. Vet, race tests, both process tests, mac cross-builds and Compose schema validation passed. Docker runtime absent and hosted CI has not run. Next verify the packaged demo and document evidence.
+Phase 10 underway. Preparing source archive, architecture diagrams and interview guide.
+
+## Phase 10 · local release
+Completed README.md, ARCHITECTURE.md, docs/BENCHMARKS.md, docs/WEB-LICENSES.txt and docs/INTERVIEW.md. Final make check passed. The private archive contains Git history and built web assets. No remote publication.
+Current limitations include an unbounded log, full-memory merges, trusted static peers, no exactly-once deduplication and no snapshot installation. Linux tests passed, macOS execution, Docker launch and hosted workflow are unverified.
+To resume, read AGENTS.md and ARCHITECTURE.md, run git status --short and git log -3 --oneline, then make check smoke. For a demo run make demo. Next verify the container workflow on a Docker host, repeat measurements on the M1 and add snapshot installation tests before attempting to discard any log prefix.
