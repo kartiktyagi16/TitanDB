@@ -146,10 +146,8 @@ function App() {
             ) *
               1000) /
             (now - at);
-          setPoints((old) => [
-            ...old.slice(-60),
-            { r: rate("Reads"), w: rate("Writes") },
-          ]);
+          const sample = { r: rate("Reads"), w: rate("Writes") };
+          setPoints((old) => [...old.slice(-60), sample]);
         }
         prev = ns;
         at = now;

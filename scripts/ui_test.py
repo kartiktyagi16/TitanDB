@@ -16,10 +16,12 @@ with tempfile.TemporaryDirectory() as tmp:
             def click(name):
                 page.get_by_role("button",name=name,exact=True).click()
             expect(page.locator('.leader')).to_have_count(1)
+            page.wait_for_timeout(1200)
             click('Explorer')
             page.fill('#key','arm');page.fill('#value','ready');click('SET')
             expect(page.locator('pre')).to_contain_text('true')
             click('Overview')
+            page.wait_for_function("parseFloat(document.querySelectorAll('.stats b')[1].innerText)>0")
             page.locator('tr:has(.leader) button').click()
             expect(page.locator('.offline')).to_have_count(1)
             expect(page.locator('.leader')).to_have_count(1)
@@ -30,6 +32,7 @@ with tempfile.TemporaryDirectory() as tmp:
             expect(page.locator('.leader')).to_have_count(1)
             click('Benchmarks');expect(page.locator('article')).to_have_count(3)
             click('Overview')
+            assert "NaN" not in page.locator("body").inner_text()
             for w in [1280,390]:
                 page.set_viewport_size({'width':w,'height':880})
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
