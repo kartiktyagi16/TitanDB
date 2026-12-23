@@ -1,0 +1,11 @@
+# Resume log
+Read newest entry last. For the exact file list use git log --stat and git status --short. In this Linux workspace run export PATH="$PWD/.tools/go/bin:$PATH" then make check. On macOS use native Go. Do not commit local toolchains.
+## Phase 0
+Initialized Git, Go module, Makefile and working agreements. Linux amd64, private checksum-verified Go toolchain, Node and Chromium. No Docker runtime or direct Mac access. Next implement kv, CLI and HTTP. No database code yet.
+Contract race test and vet passed.
+## Working on Phase 1
+CLI, POST /kv and concurrent map tests in progress.
+
+## Phase 1
+Concurrent map and CLI/HTTP implemented. Data is volatile. Next add WAL.
+Vet and race suite passed. Files touched include PROGRESS.md cmd/titan/main.go internal/api/http.go internal/api/http_test.go internal/kv/store.go internal/kv/store_test.go

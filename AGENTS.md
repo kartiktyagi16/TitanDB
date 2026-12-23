@@ -1,0 +1,3 @@
+# TitanDB working agreement
+On resume read this file, PROGRESS.md and ARCHITECTURE.md, then inspect git status and log. Check uncommitted work before trusting the last checkpoint. Keep changes local. No sudo, personal files, secrets, publishing or paid services.
+Use idiomatic Go, standard library first. Implement storage and consensus here. Keep I/O errors visible. Test persistence and failure paths before optimizing. Use real metrics only. Run make check at milestones, update PROGRESS.md including risks and next steps and commit verified work locally. Keep test directories disposable and isolated.

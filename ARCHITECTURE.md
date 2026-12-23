@@ -1,0 +1,2 @@
+# Design record
+One Go binary will run as client or server. HTTP keeps the wire protocol inspectable. A single command interface separates transport, consensus and the state machine. A standalone store owns its WAL. A clustered store receives only committed commands. A fixed voter set avoids unsafe live membership changes. A single writer and synchronous disk operations simplify reasoning about crash boundaries on a small laptop.
