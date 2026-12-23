@@ -1,0 +1,12 @@
+*
+!cmd/
+!cmd/**
+!internal/
+!internal/**
+!web/
+!web/**
+web/node_modules
+web/dist
+!go.mod
+!docs/
+!docs/bench.json

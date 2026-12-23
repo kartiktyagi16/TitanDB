@@ -3,12 +3,14 @@ import argparse, json, tempfile, pathlib, subprocess, time, urllib.request, urll
 parser=argparse.ArgumentParser()
 parser.add_argument('--size',type=int,choices=[3,5],default=3)
 parser.add_argument('--test',action='store_true')
+parser.add_argument('--console',action='store_true')
 parser.add_argument('--base',type=int,default=7801)
 a=parser.parse_args()
 tmp=tempfile.TemporaryDirectory() if a.test else None
 root=pathlib.Path(tmp.name if tmp else 'data/local-'+str(a.size))
 peers=['127.0.0.1:'+str(a.base+i) for i in range(a.size)]
 procs={}
+console=None
 def start(i):
     procs[i]=subprocess.Popen(['bin/titan','-addr',peers[i],'-peers',','.join(peers),'-id',str(i),'-dir',str(root/str(i)),'-demo','serve'])
 def request(i,path,cmd=None):
@@ -54,8 +56,18 @@ try:
         assert not request(l,'/kv',get)['Found']
         print('PASS',a.size,'processes, leader kill, restart, delete')
     else:
-        while True:time.sleep(1)
+        if a.console:
+            if not pathlib.Path('web/dist/index.html').exists():
+                raise RuntimeError('Build the dashboard with make ui first')
+            console=subprocess.Popen(['bin/console','-peers',','.join(peers)])
+            print('Open http://127.0.0.1:8080 in a browser. Ctrl+C stops the demo.',flush=True)
+        while True:
+            if console and console.poll() is not None:raise RuntimeError('console exited')
+            time.sleep(1)
 except KeyboardInterrupt: pass
 finally:
+    if console:
+        console.terminate()
+        console.wait()
     stop()
     if tmp:tmp.cleanup()

@@ -26,3 +26,8 @@ compare:
 mac:
 	GOOS=darwin GOARCH=arm64 CGO_ENABLED=0 go build -o bin/titan-mac ./cmd/titan
 	GOOS=darwin GOARCH=arm64 CGO_ENABLED=0 go build -o bin/console-mac ./cmd/console
+
+.PHONY: demo
+demo: build console
+	@test -f web/dist/index.html || $(MAKE) ui
+	python3 scripts/cluster.py --console

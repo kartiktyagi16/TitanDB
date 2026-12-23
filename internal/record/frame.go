@@ -35,6 +35,9 @@ func Read(r io.Reader) ([]byte, error) {
 	}
 	b := make([]byte, n)
 	if _, e := io.ReadFull(r, b); e != nil {
+		if e != io.EOF {
+			return nil, e
+		}
 		return nil, io.ErrUnexpectedEOF
 	}
 	if crc32.ChecksumIEEE(b) != be.Uint32(h[12:]) {

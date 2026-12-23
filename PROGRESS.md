@@ -45,3 +45,7 @@ Phase 8 underway. Building dashboard with live node telemetry and measured bench
 Typed UI built and Chromium passed live write, isolation, failover, read, rejoin and chart smoke checks. Both Go commands cross-compiled for darwin/arm64. Next container and CI.
 Vet and race suite passed. Files touched include Makefile PROGRESS.md README.md cmd/console/main.go internal/api/http.go internal/api/metrics.go scripts/ui_test.py web/app.css web/app.tsx web/index.html web/package-lock.json web/package.json web/tsconfig.json
 Phase 8 follow-up. Visual inspection exposed NaN from deferred state updates. Fixed sampling in web/app.tsx and verified a positive rate with scripts/ui_test.py.
+Phase 9 in progress. No Docker socket. Validate config, native integration and race tests.
+
+## Phase 9
+Dockerfile, compose.yaml, .dockerignore, GitHub Actions, JSON node logging, demo launcher, live probe and docs/LIMITS.md. Fixed propagation of non-EOF read failures in internal/record. Vet, race tests, both process tests, mac cross-builds and Compose schema validation passed. Docker runtime absent and hosted CI has not run. Next verify the packaged demo and document evidence.

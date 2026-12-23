@@ -1,0 +1,32 @@
+name: titandb
+x-peer: &peer
+  build: .
+  environment:
+    GOMEMLIMIT: 192MiB
+    GOMAXPROCS: "2"
+x-peers: &list "n1:7800,n2:7800,n3:7800"
+services:
+  n1:
+    <<: *peer
+    command: ["-peers", *list, "-id", "0", "-addr", ":7800", "-dir", "/data", "-demo", "serve"]
+    volumes: ["v1:/data"]
+    ports: ["127.0.0.1:7801:7800"]
+  n2:
+    <<: *peer
+    command: ["-peers", *list, "-id", "1", "-addr", ":7800", "-dir", "/data", "-demo", "serve"]
+    volumes: ["v2:/data"]
+    ports: ["127.0.0.1:7802:7800"]
+  n3:
+    <<: *peer
+    command: ["-peers", *list, "-id", "2", "-addr", ":7800", "-dir", "/data", "-demo", "serve"]
+    volumes: ["v3:/data"]
+    ports: ["127.0.0.1:7803:7800"]
+  console:
+    build: .
+    entrypoint: ["/app/console"]
+    command: ["-addr", ":8080", "-peers", *list]
+    ports: ["127.0.0.1:8080:8080"]
+volumes:
+  v1: {}
+  v2: {}
+  v3: {}

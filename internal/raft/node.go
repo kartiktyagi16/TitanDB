@@ -2,6 +2,7 @@ package raft
 
 import (
 	"errors"
+	"log/slog"
 	"math/rand/v2"
 	"os"
 	"sync"
@@ -229,6 +230,7 @@ func (n *Node) elect() {
 			votes++
 			if votes > len(n.net.Peers)/2 {
 				n.role = "leader"
+				slog.Info("leader elected", "id", n.net.ID, "term", n.term)
 				n.leader = n.net.ID
 				clear(n.matched)
 				for i := range n.next {
